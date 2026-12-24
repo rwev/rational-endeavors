@@ -4,10 +4,33 @@
   --muted: #64635e;
   --line: #d5d3cc;
   --accent: #ff4f17;
+  --surface: transparent;
+  --icon-edge: transparent;
+  --spectrum-1: #ff4f17;
+  --spectrum-2: #d97706;
+  --spectrum-3: #059669;
+  --spectrum-4: #2563eb;
+  --spectrum-5: #7c3aed;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --measure: 68ch;
   --page: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111110;
+    --ink: #f2f2ee;
+    --muted: #9b9a94;
+    --line: #2a2a27;
+    --surface: #1a1a18;
+    --icon-edge: var(--line);
+    --spectrum-1: #ff5c28;
+    --spectrum-2: #f59e0b;
+    --spectrum-3: #10b981;
+    --spectrum-4: #3b82f6;
+    --spectrum-5: #8b5cf6;
+  }
 }
 
 *,
@@ -19,7 +42,7 @@
 html {
   background: var(--ground);
   color: var(--ink);
-  color-scheme: light;
+  color-scheme: light dark;
 }
 
 body {
@@ -110,28 +133,36 @@ a:hover {
 .hero-mark {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   width: fit-content;
   max-width: 100%;
+  overflow: visible;
 }
 
 .wordmark {
+  --mark-pad: 0.08em;
   margin: 0;
-  font-size: clamp(2.85rem, 12.2vw, 8rem);
+  padding-inline-end: var(--mark-pad);
+  /* Cancel the pad in layout so the scan stays on the advance width. */
+  margin-inline-end: calc(var(--mark-pad) * -1);
+  overflow: visible;
+  font-size: clamp(1.85rem, 12.2vw, 8rem);
   font-weight: 700;
   line-height: 0.84;
   letter-spacing: -0.055em;
+  white-space: nowrap;
   text-transform: uppercase;
   background-image: linear-gradient(
     90deg,
-    #141413 0%,
-    #141413 30%,
-    #ff4f17 40%,
-    #d97706 45%,
-    #059669 50%,
-    #2563eb 55%,
-    #7c3aed 60%,
-    #141413 70%,
-    #141413 100%
+    var(--ink) 0%,
+    var(--ink) 30%,
+    var(--spectrum-1) 40%,
+    var(--spectrum-2) 45%,
+    var(--spectrum-3) 50%,
+    var(--spectrum-4) 55%,
+    var(--spectrum-5) 60%,
+    var(--ink) 70%,
+    var(--ink) 100%
   );
   background-repeat: no-repeat;
   background-size: 320% 100%;
@@ -158,7 +189,14 @@ a:hover {
   left: 0;
   width: min(4.5rem, 36%);
   height: 2px;
-  background-image: linear-gradient(90deg, #ff4f17, #d97706, #059669, #2563eb, #7c3aed);
+  background-image: linear-gradient(
+    90deg,
+    var(--spectrum-1),
+    var(--spectrum-2),
+    var(--spectrum-3),
+    var(--spectrum-4),
+    var(--spectrum-5)
+  );
   animation: scan-glide var(--scan-duration) ease-in-out infinite alternate;
 }
 
@@ -186,8 +224,8 @@ a:hover {
   .wordmark {
     animation: none;
     background: none;
-    color: #141413;
-    -webkit-text-fill-color: #141413;
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
   }
 
   .scan-bar {
@@ -280,6 +318,7 @@ a:hover {
   display: block;
   width: 4rem;
   height: 4rem;
+  box-shadow: 0 0 0 1px var(--icon-edge);
 }
 
 .product h2 {
@@ -418,10 +457,16 @@ a:hover {
   font-size: 0.9em;
 }
 
+.prose :not(pre) > code {
+  background: var(--surface);
+}
+
 .prose pre {
   overflow: auto;
   padding: 0.9rem 1rem;
   border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
   font-size: 0.875rem;
 }
 
@@ -439,6 +484,7 @@ a:hover {
 .prose table {
   width: 100%;
   border-collapse: collapse;
+  background: var(--surface);
   font-size: 0.9375rem;
 }
 
