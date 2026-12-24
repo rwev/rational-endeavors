@@ -1,0 +1,49 @@
+---
+import type { DocEntry } from '../utils/docs';
+import { getDocGroups } from '../utils/docs';
+import { withBase } from '../utils/url';
+import BaseLayout from './BaseLayout.astro';
+import { render } from 'astro:content';
+
+interface Props {
+  doc: DocEntry;
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const groups = await getDocGroups();
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const privacyHref = withBase('/arc/privacy/');
+---
+
+<BaseLayout title={doc.data.title} description={doc.data.description}>
+  <div class="doc-layout">
+    <nav class="doc-nav" aria-label="Documents">
+      {
+        groups.map((group) => (
+          <div class="doc-group">
+            <p class="doc-category">{group.category}</p>
+            <ul>
+              {group.entries.map((entry) => {
+                const href = withBase(`/docs/${entry.id}/`);
+                const active =
+                  path === href || (entry.id === 'arc-privacy-policy' && path === privacyHref);
+                return (
+                  <li>
+                    <a href={href} aria-current={active ? 'page' : undefined}>
+                      {entry.data.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+    <article class="prose">
+      <p class="updated">Updated {doc.data.updated}</p>
+      <Content />
+    </article>
+  </div>
+</BaseLayout>

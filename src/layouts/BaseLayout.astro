@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Rational Endeavors LLC. Boise, Idaho.' } = Astro.props;
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const homeHref = withBase('/');
+const productsHref = withBase('/products/');
+const docsHref = withBase('/docs/');
+const fullTitle = title === 'Rational Endeavors' ? title : `${title} — Rational Endeavors`;
+
+const homeCurrent = path === homeHref ? 'page' : undefined;
+const productsCurrent = path.startsWith(productsHref) ? 'page' : undefined;
+const docsCurrent =
+  path.startsWith(docsHref) || path.startsWith(withBase('/arc/')) ? 'page' : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F6F6F4" />
+    <title>{fullTitle}</title>
+    <!--
+      Google Search Console verification.
+      Paste the meta tag from Search Console here, then redeploy.
+      <meta name="google-site-verification" content="TOKEN" />
+    -->
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={homeHref}>Rational Endeavors</a>
+      <nav aria-label="Primary">
+        <a href={homeHref} aria-current={homeCurrent}>Home</a>
+        <a href={productsHref} aria-current={productsCurrent}>Products</a>
+        <a href={docsHref} aria-current={docsCurrent}>Docs</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Rational Endeavors LLC · Boise, Idaho · <a href="mailto:ryan.w.everett@gmail.com"
+          >ryan.w.everett@gmail.com</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

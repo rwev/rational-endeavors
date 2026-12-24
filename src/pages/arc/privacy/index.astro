@@ -1,0 +1,11 @@
+---
+import { getEntry } from 'astro:content';
+import DocLayout from '../../../layouts/DocLayout.astro';
+
+const doc = await getEntry('docs', 'arc-privacy-policy');
+if (!doc) {
+  throw new Error('Missing docs entry: arc-privacy-policy');
+}
+---
+
+<DocLayout doc={doc} />

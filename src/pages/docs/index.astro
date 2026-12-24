@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDocGroups } from '../../utils/docs';
+import { withBase } from '../../utils/url';
+
+const groups = await getDocGroups();
+---
+
+<BaseLayout title="Docs" description="Documentation from Rational Endeavors LLC.">
+  <h1 class="page-title">Docs</h1>
+  <div class="doc-index">
+    {
+      groups.map((group) => (
+        <section>
+          <h2>{group.category}</h2>
+          <ul>
+            {group.entries.map((entry) => (
+              <li>
+                <a href={withBase(`/docs/${entry.id}/`)}>{entry.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

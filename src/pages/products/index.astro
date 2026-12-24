@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout title="Products" description="Products from Rational Endeavors LLC.">
+  <div class="stack">
+    <h1 class="page-title">Products</h1>
+    <article class="product" id="arc">
+      <img
+        src={withBase('/images/arc-icon.png')}
+        width="64"
+        height="64"
+        alt="ARC app icon"
+      />
+      <div>
+        <h2>ARC — Ballistics Calculator</h2>
+        <p>Offline external ballistics solver, DOPE table & reticle holdover instrument.</p>
+        <p class="product-links">
+          <a href={withBase('/docs/arc-overview/')}>ARC Overview</a>
+          <a href={withBase('/arc/privacy/')}>ARC Privacy Policy</a>
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
