@@ -9,7 +9,7 @@ updated: "2026-12-23"
 # Privacy Policy — ARC
 
 **Application:** ARC (`com.arcballistics.app`)<br>
-**Publisher:** Rational Endeavors LLC (Boise, Idaho, USA)<br>
+**Publisher:** Rational Endeavors LLC (United States)<br>
 **Effective Date:** December 23, 2026<br>
 **Contact:** [ryan.w.everett@gmail.com](mailto:ryan.w.everett@gmail.com)
 
@@ -19,7 +19,7 @@ ARC is a strictly offline ballistic calculator. **Rational Endeavors LLC does no
 
 ## 1. Publisher Information
 
-This Privacy Policy applies to the **ARC** Android application (package name `com.arcballistics.app`), published by **Rational Endeavors LLC**, a limited liability company based in Boise, Idaho, United States.
+This Privacy Policy applies to the **ARC** Android application (package name `com.arcballistics.app`), published by **Rational Endeavors LLC**, a limited liability company in the United States.
 
 ## 2. Information We Collect
 
@@ -83,5 +83,5 @@ If ARC's data practices ever change in a future update, we will update this Priv
 If you have questions about this Privacy Policy or ARC's privacy practices, contact:
 
 **Rational Endeavors LLC**<br>
-Boise, Idaho, USA<br>
+United States<br>
 Email: [ryan.w.everett@gmail.com](mailto:ryan.w.everett@gmail.com)

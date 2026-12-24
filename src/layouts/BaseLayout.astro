@@ -7,7 +7,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Rational Endeavors LLC. Boise, Idaho.' } = Astro.props;
+const { title, description = 'Rational Endeavors LLC.' } = Astro.props;
 
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const homeHref = withBase('/');
@@ -49,9 +49,7 @@ const docsCurrent =
     </main>
     <footer class="site-footer">
       <p>
-        Rational Endeavors LLC · Boise, Idaho · <a href="mailto:ryan.w.everett@gmail.com"
-          >ryan.w.everett@gmail.com</a
-        >
+        Rational Endeavors LLC · <a href={withBase('/docs/support/')}>Support</a>
       </p>
     </footer>
   </body>
