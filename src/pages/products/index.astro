@@ -1,26 +1,53 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { products } from '../../data/products';
 import { withBase } from '../../utils/url';
 ---
 
 <BaseLayout title="Products" description="Products from Rational Endeavors LLC.">
-  <div class="stack">
+  <div class="products">
     <h1 class="page-title">Products</h1>
-    <article class="product" id="arc">
-      <img
-        src={withBase('/images/arc-icon.png')}
-        width="64"
-        height="64"
-        alt="ARC app icon"
-      />
-      <div>
-        <h2>ARC — Ballistics Calculator</h2>
-        <p>Offline external ballistics solver, DOPE table & reticle holdover instrument.</p>
-        <p class="product-links">
-          <a href={withBase('/docs/arc-overview/')}>ARC Overview</a>
-          <a href={withBase('/arc/privacy/')}>ARC Privacy Policy</a>
-        </p>
-      </div>
-    </article>
+    <ol class="product-list">
+      {
+        products.map((product) => (
+          <li>
+            <article class="product" id={product.number === '01' ? 'arc' : undefined}>
+              <p class="product-index">{product.number}</p>
+              <div class="product-main">
+                <div class="product-head">
+                  <img
+                    src={withBase(product.icon)}
+                    width="64"
+                    height="64"
+                    alt={`${product.name} icon`}
+                  />
+                  <h2>{product.name}</h2>
+                </div>
+                <p class="product-summary">{product.summary}</p>
+                <dl class="product-specs">
+                  <div>
+                    <dt>Platform</dt>
+                    <dd>{product.platform}</dd>
+                  </div>
+                  <div>
+                    <dt>Privacy</dt>
+                    <dd>{product.privacy}</dd>
+                  </div>
+                  <div>
+                    <dt>Package</dt>
+                    <dd class="product-package">{product.packageName}</dd>
+                  </div>
+                </dl>
+                <p class="product-links">
+                  <a href={withBase(product.links.overview)}>ARC Overview</a>
+                  <a href={withBase(product.links.privacy)}>Privacy Policy</a>
+                  <a href={withBase(product.links.support)}>Support</a>
+                </p>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { products } from '../data/products';
 import { withBase } from '../utils/url';
 ---
 
@@ -14,17 +15,37 @@ import { withBase } from '../utils/url';
         <span class="scan-bar"></span>
       </div>
     </div>
+    <p class="motto">Reason ordered toward truth; <br />work ordered toward what ought to exist.</p>
   </section>
   <section class="catalog" aria-labelledby="catalog-title">
     <h2 id="catalog-title">Product &amp; Documentation</h2>
-    <div class="catalog-row">
-      <p class="catalog-name"><span>01</span> ARC Ballistics</p>
-      <ul class="catalog-links">
-        <li><a href={withBase('/products/')}>Products</a></li>
-        <li><a href={withBase('/docs/arc-overview/')}>ARC Overview</a></li>
-        <li><a href={withBase('/arc/privacy/')}>ARC Privacy Policy</a></li>
-        <li><a href={withBase('/docs/support/')}>Support</a></li>
-      </ul>
-    </div>
+    <ol class="catalog-list">
+      {
+        products.map((product) => (
+          <li class="catalog-card">
+            <p class="catalog-index">{product.number}</p>
+            <div class="catalog-body">
+              <h3 class="catalog-name">{product.name}</h3>
+              <p class="catalog-tagline">{product.tagline}</p>
+              <p class="catalog-meta">{product.platform} · Offline</p>
+              <ul class="catalog-links">
+                <li>
+                  <a href={withBase(product.links.products)}>Products</a>
+                </li>
+                <li>
+                  <a href={withBase(product.links.overview)}>Overview</a>
+                </li>
+                <li>
+                  <a href={withBase(product.links.privacy)}>Privacy Policy</a>
+                </li>
+                <li>
+                  <a href={withBase(product.links.support)}>Support</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 </BaseLayout>
