@@ -11,7 +11,7 @@ updated: "2026-12-23"
 **Application:** ARC (`com.arcballistics.app`)<br>
 **Publisher:** Rational Endeavors LLC (United States)<br>
 **Effective Date:** December 23, 2026<br>
-**Contact:** [ryan.w.everett@gmail.com](mailto:ryan.w.everett@gmail.com)
+**Contact:** [rationalendeavorsllc@gmail.com](mailto:rationalendeavorsllc@gmail.com)
 
 ## Summary
 
@@ -84,4 +84,4 @@ If you have questions about this Privacy Policy or ARC's privacy practices, cont
 
 **Rational Endeavors LLC**<br>
 United States<br>
-Email: [ryan.w.everett@gmail.com](mailto:ryan.w.everett@gmail.com)
+Email: [rationalendeavorsllc@gmail.com](mailto:rationalendeavorsllc@gmail.com)
